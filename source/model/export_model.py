@@ -27,6 +27,8 @@ from bpy.types import (
 from bpy_extras.io_utils import ImportHelper
 from mathutils import Matrix, Vector
 
+from .material.material_inputs import vec4_param_to_inputs
+
 if TYPE_CHECKING:
     from ..blender_property_extensions import SubSceneProperties
     from .skel.helper_bone_data import (
@@ -36,7 +38,6 @@ if TYPE_CHECKING:
     )
 
 from ...dependencies import pyprc, ssbh_data_py
-from .material import material_inputs
 
 
 class SUB_PT_export_model(Panel):
@@ -1160,7 +1161,7 @@ def create_material_entry_from_node_group(operator, node: bpy.types.Node):
             )
             entry.floats.append(attribute)
         elif "Vector" in param_name:
-            if param_name in material_inputs.vec4_param_to_inputs:
+            if param_name in vec4_param_to_inputs:
                 attribute = ssbh_data_py.matl_data.Vector4Param(
                     ssbh_data_py.matl_data.ParamId.from_str(param_name),
                     [0.0, 0.0, 0.0, 0.0],
@@ -1168,7 +1169,7 @@ def create_material_entry_from_node_group(operator, node: bpy.types.Node):
 
                 inputs = [
                     node.inputs.get(name)
-                    for _, name, _ in material_inputs.vec4_param_to_inputs[param_name]
+                    for _, name, _ in vec4_param_to_inputs[param_name]
                 ]
 
                 # Assume inputs are RGBA, RGB/A, or X/Y/Z/W.

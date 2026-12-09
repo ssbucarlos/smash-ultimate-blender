@@ -3,11 +3,7 @@ from subprocess import CalledProcessError, run
 
 import bpy
 
-from ...export_model import (
-    get_problematic_names,
-    trim_name,
-    would_trimmed_names_be_unique,
-)
+from ...export_model import trim_name, would_trimmed_names_be_unique
 from ..create_matl_from_blender_materials import get_linked_materials, has_sub_matl_data
 from .convert_nutexb_to_png import get_ultimate_tex_path
 from .default_textures import generated_default_texture_name_value
