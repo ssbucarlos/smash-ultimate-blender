@@ -5,7 +5,6 @@ from typing import Any
 import bpy
 
 from ....dependencies import ssbh_data_py
-from ..export_model import default_texture
 from .create_blender_materials_from_matl import (
     get_shader_db_file_path,
     get_vertex_attributes,
@@ -87,6 +86,7 @@ def get_material_parameter_ids(shader_label: str) -> set[int]:
 def create_sub_matl_data_from_shader_label(
     material: bpy.types.Material, shader_label: str
 ):
+    from ..export_model import trim_name
 
     sub_matl_data: SUB_PG_sub_matl_data = material.sub_matl_data
 
